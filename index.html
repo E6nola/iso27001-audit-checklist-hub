@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISO/IEC 27001:2022 Annex A Audit &amp; Risk Register Hub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312263A'/%3E%3Cpath d='M16 5l9 4v7c0 5.5-3.8 9.8-9 11-5.2-1.2-9-5.5-9-11V9l9-4z' fill='%2316587B' stroke='%23FAF8F5' stroke-width='1.5'/%3E%3Cpath d='M12 16l3 3 5-6' stroke='%23FAF8F5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <div>
+        <span class="eyebrow">Information Systems Governance &middot; ISMS Compliance</span>
+        <h1>ISO/IEC 27001:2022 Annex A Audit &amp; Risk Register Hub</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="resetDemoBtn" type="button" class="btn btn-secondary">Reset Demo</button>
+        <button id="printSummaryBtn" type="button" class="btn btn-secondary">Print Executive Summary</button>
+        <button id="exportCsvBtn" type="button" class="btn btn-primary">Export Audit CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <!-- Print Header (visible on print & screen executive summary) -->
+    <section class="card exec-banner" aria-label="Audit Readiness Overview">
+      <div class="exec-head">
+        <div>
+          <span class="badge-pill">ISO/IEC 27001:2022 Statement of Applicability (SoA)</span>
+          <h2 class="exec-title">Enterprise Information Security Management System (ISMS) Readiness</h2>
+          <p class="card-sub">Live compliance tracking across Organizational (A.5), People (A.6), Physical (A.7), and Technological (A.8) controls paired with a 5&times;5 Risk Register.</p>
+        </div>
+        <div class="overall-score-box">
+          <span class="score-label">Overall SoA Readiness</span>
+          <strong class="score-value" id="overallReadinessPct">0%</strong>
+          <span class="score-sub" id="overallControlRatio">0 / 0 controls compliant</span>
+        </div>
+      </div>
+
+      <div class="readiness-bars" id="readinessBars"></div>
+    </section>
+
+    <!-- 5x5 Risk Heatmap + Risk Register Form/List -->
+    <section class="two-col">
+      <article class="card" aria-label="5x5 Likelihood and Impact Risk Heatmap">
+        <div class="card-header">
+          <div>
+            <h2>5&times;5 Risk Heatmap (Likelihood &times; Impact)</h2>
+            <p class="card-sub">Click any matrix cell to filter risks at that severity coordinate, or inspect all mapped ISMS threats.</p>
+          </div>
+          <button id="clearRiskFilterBtn" type="button" class="btn btn-secondary btn-sm no-print">Show All Risks</button>
+        </div>
+
+        <div class="svg-wrap">
+          <svg id="riskHeatmapSvg" viewBox="0 0 460 360" role="img" aria-label="5 by 5 risk heatmap matrix"></svg>
+        </div>
+
+        <div class="risk-legend">
+          <span><i class="swatch sw-low"></i>Low (1&ndash;4)</span>
+          <span><i class="swatch sw-med"></i>Moderate (5&ndash;9)</span>
+          <span><i class="swatch sw-high"></i>High (10&ndash;15)</span>
+          <span><i class="swatch sw-crit"></i>Critical (16&ndash;25)</span>
+        </div>
+      </article>
+
+      <article class="card" aria-label="Risk Register">
+        <div class="card-header">
+          <div>
+            <h2>ISMS Risk Register</h2>
+            <p class="card-sub" id="riskFilterSubtitle">Showing all registered risks</p>
+          </div>
+          <span class="mono-tag" id="highRiskCountTag">0 High/Critical</span>
+        </div>
+
+        <form id="addRiskForm" class="risk-form no-print">
+          <div class="risk-form-grid">
+            <input id="riskTitleInput" type="text" placeholder="New risk title (e.g., Unencrypted S3 Backup)" required>
+            <select id="riskControlInput" aria-label="Related Annex A Control"></select>
+            <select id="riskLikelihoodInput" aria-label="Likelihood">
+              <option value="1">L1 Rare</option>
+              <option value="2">L2 Unlikely</option>
+              <option value="3" selected>L3 Possible</option>
+              <option value="4">L4 Likely</option>
+              <option value="5">L5 Almost Certain</option>
+            </select>
+            <select id="riskImpactInput" aria-label="Impact">
+              <option value="1">I1 Negligible</option>
+              <option value="2">I2 Minor</option>
+              <option value="3">I3 Moderate</option>
+              <option value="4" selected>I4 Major</option>
+              <option value="5">I5 Severe</option>
+            </select>
+          </div>
+          <div class="risk-form-actions">
+            <input id="riskMitigationInput" type="text" placeholder="Mitigation plan / compensating control..." required>
+            <button type="submit" class="btn btn-primary btn-sm">Add Risk</button>
+          </div>
+        </form>
+
+        <div class="risk-list" id="riskList"></div>
+      </article>
+    </section>
+
+    <!-- Annex A Controls Compliance Tracker -->
+    <section class="card" aria-label="Annex A Compliance Tracker">
+      <div class="tracker-toolbar">
+        <div>
+          <h2>Annex A Controls Compliance &amp; Evidence Tracker</h2>
+          <p class="card-sub" id="controlCountLabel">20 core ISO/IEC 27001:2022 controls</p>
+        </div>
+        <div class="filter-group no-print">
+          <input id="controlSearchInput" type="search" placeholder="Search control ID or title..." aria-label="Search controls">
+          <div class="theme-pills" role="group" aria-label="Filter by Annex A theme">
+            <button type="button" class="pill active" data-theme="All">All</button>
+            <button type="button" class="pill" data-theme="Organizational">Organizational</button>
+            <button type="button" class="pill" data-theme="People">People</button>
+            <button type="button" class="pill" data-theme="Physical">Physical</button>
+            <button type="button" class="pill" data-theme="Technological">Technological</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Control ID</th>
+              <th>Theme</th>
+              <th>Control Objective</th>
+              <th>Status</th>
+              <th>Audit Evidence &amp; Auditor Notes</th>
+            </tr>
+          </thead>
+          <tbody id="controlsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>ISO/IEC 27001:2022 Annex A Audit &amp; Risk Register Hub &middot; Built by Muhammad Sultan Hafidz Herawan (E6nola)</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
