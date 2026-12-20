@@ -4,143 +4,314 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ISO/IEC 27001:2022 Annex A Audit &amp; Risk Register Hub</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312263A'/%3E%3Cpath d='M16 5l9 4v7c0 5.5-3.8 9.8-9 11-5.2-1.2-9-5.5-9-11V9l9-4z' fill='%2316587B' stroke='%23FAF8F5' stroke-width='1.5'/%3E%3Cpath d='M12 16l3 3 5-6' stroke='%23FAF8F5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23F8D028'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header class="topbar no-print">
-    <div class="container topbar-inner">
-      <div>
-        <span class="eyebrow">Information Systems Governance &middot; ISMS Compliance</span>
-        <h1>ISO/IEC 27001:2022 Annex A Audit &amp; Risk Register Hub</h1>
+<body id="top" data-surface="light">
+  <a class="skip-link" href="#mainContent">Skip to compliance broadsheet</a>
+
+  <header class="masthead no-print" data-surface="light">
+    <div class="masthead-inner">
+      <div class="masthead-brand-group">
+        <a href="#top" class="wordmark" aria-label="ISO 27001 Audit Hub Home">
+          <span>IS</span><span class="sn-solar-dot" aria-hidden="true"></span><span class="sr-only">O</span><span class="wordmark-num">27001</span>
+        </a>
+        <nav class="masthead-nav" aria-label="Audit workspace sections">
+          <a href="#readinessSection">Broadsheet</a>
+          <a href="#annexLedgerSection">Annex A Ledger</a>
+          <a href="#riskMatrixSection">Risk Matrix</a>
+          <a href="#riskRegisterSection">Risk Register</a>
+        </nav>
       </div>
-      <div class="topbar-actions">
-        <button id="resetDemoBtn" type="button" class="btn btn-secondary">Reset Demo</button>
-        <button id="printSummaryBtn" type="button" class="btn btn-secondary">Print Executive Summary</button>
-        <button id="exportCsvBtn" type="button" class="btn btn-primary">Export Audit CSV</button>
+
+      <div class="masthead-utils">
+        <span id="statusNotice" class="status-notice" aria-live="polite"></span>
+        <button id="exportJsonBtn" type="button" class="btn-hairline">Export JSON</button>
+        <button id="printSummaryBtn" type="button" class="btn-hairline">Print Summary</button>
+        <button id="resetDemoBtn" type="button" class="btn-hairline btn-hairline--quiet">Reset Demo</button>
       </div>
     </div>
   </header>
 
-  <main class="container main-stack">
-    <!-- Print Header (visible on print & screen executive summary) -->
-    <section class="card exec-banner" aria-label="Audit Readiness Overview">
-      <div class="exec-head">
-        <div>
-          <span class="badge-pill">ISO/IEC 27001:2022 Statement of Applicability (SoA)</span>
-          <h2 class="exec-title">Enterprise Information Security Management System (ISMS) Readiness</h2>
-          <p class="card-sub">Live compliance tracking across Organizational (A.5), People (A.6), Physical (A.7), and Technological (A.8) controls paired with a 5&times;5 Risk Register.</p>
+  <main id="mainContent" class="phi-workspace">
+    <!-- LEFT 61.8%: DAYLIGHT COMPLIANCE BROADSHEET (#FFFFFF) -->
+    <div class="broadsheet-col" data-surface="light">
+      <section id="readinessSection" class="broadsheet-hero" aria-labelledby="pageTitle">
+        <div class="broadsheet-head">
+          <h1 id="pageTitle" class="broadsheet-title">ISO/IEC 27001:2022 Annex A Audit Hub</h1>
+          <p class="broadsheet-lead">
+            Live Statement of Applicability readiness across Organizational (A.5), People (A.6), Physical (A.7), and Technological (A.8) controls paired with a quantitative 5&times;5 ISMS risk register.
+          </p>
         </div>
-        <div class="overall-score-box">
-          <span class="score-label">Overall SoA Readiness</span>
-          <strong class="score-value" id="overallReadinessPct">0%</strong>
-          <span class="score-sub" id="overallControlRatio">0 / 0 controls compliant</span>
+
+        <div class="hero-stat-band">
+          <span class="spine-stamp sn-vertical-rl" aria-hidden="true">SOA &middot; 2022</span>
+
+          <div class="monolith-block">
+            <div class="monolith-figure-row">
+              <output id="overallReadinessPct" class="monolith-figure sn-tabular" aria-live="polite">0%</output>
+              <span id="auditStatusTag" class="vertical-status-tag sn-vertical-rl" aria-live="polite">GAPS OPEN</span>
+            </div>
+            <p class="monolith-caption" id="overallControlRatio">0 / 0 applicable controls compliant</p>
+          </div>
+
+          <div class="editorial-metrics" aria-label="Control and risk summary figures">
+            <div class="editorial-metric">
+              <span class="metric-label">Implemented</span>
+              <strong class="metric-value sn-tabular" id="metricImplemented">0</strong>
+              <span class="metric-sub" id="metricImplementedSub">of 20 applicable</span>
+            </div>
+            <div class="editorial-metric">
+              <span class="metric-label">Open Gaps</span>
+              <strong class="metric-value sn-tabular" id="metricGaps">0</strong>
+              <span class="metric-sub" id="metricGapsSub">0 partial &middot; 0 gaps</span>
+            </div>
+            <div class="editorial-metric">
+              <span class="metric-label">High Risks</span>
+              <strong class="metric-value sn-tabular" id="metricHighRisks">0</strong>
+              <span class="metric-sub" id="metricHighRisksSub">threats scored 10-25</span>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="readiness-bars" id="readinessBars"></div>
-    </section>
+      <!-- SWISS PROPORTIONAL ANNEX A COVERAGE TAPE -->
+      <section class="tape-section" aria-labelledby="tapeHeading">
+        <div class="section-head-row">
+          <h2 id="tapeHeading" class="section-heading">Annex A Coverage Composition</h2>
+          <div class="tape-legend" aria-label="Coverage composition legend">
+            <span><i class="swatch sw-implemented" aria-hidden="true"></i>Implemented</span>
+            <span><i class="swatch sw-partial" aria-hidden="true"></i>Partial</span>
+            <span><i class="swatch sw-gap" aria-hidden="true"></i>Non-Compliant</span>
+          </div>
+        </div>
 
-    <!-- 5x5 Risk Heatmap + Risk Register Form/List -->
-    <section class="two-col">
-      <article class="card" aria-label="5x5 Likelihood and Impact Risk Heatmap">
-        <div class="card-header">
+        <div id="coverageTape" class="proportional-tape" role="img" aria-label="Annex A compliance proportional distribution"></div>
+        <p id="tapeSummaryLine" class="tape-summary sn-tabular"></p>
+
+        <div id="readinessBars" class="domain-strip" aria-label="Readiness breakdown by Annex A domain"></div>
+      </section>
+
+      <!-- OPEN HAIRLINE ANNEX A CONTROL LEDGER -->
+      <section id="annexLedgerSection" class="ledger-section" aria-labelledby="ledgerHeading">
+        <div class="ledger-header">
           <div>
-            <h2>5&times;5 Risk Heatmap (Likelihood &times; Impact)</h2>
-            <p class="card-sub">Click any matrix cell to filter risks at that severity coordinate, or inspect all mapped ISMS threats.</p>
+            <h2 id="ledgerHeading" class="section-heading">Annex A Control Ledger</h2>
+            <p class="section-meta sn-tabular" id="controlCountLabel">Showing 20 of 20 Annex A controls</p>
           </div>
-          <button id="clearRiskFilterBtn" type="button" class="btn btn-secondary btn-sm no-print">Show All Risks</button>
-        </div>
 
-        <div class="svg-wrap">
-          <svg id="riskHeatmapSvg" viewBox="0 0 460 360" role="img" aria-label="5 by 5 risk heatmap matrix"></svg>
-        </div>
-
-        <div class="risk-legend">
-          <span><i class="swatch sw-low"></i>Low (1&ndash;4)</span>
-          <span><i class="swatch sw-med"></i>Moderate (5&ndash;9)</span>
-          <span><i class="swatch sw-high"></i>High (10&ndash;15)</span>
-          <span><i class="swatch sw-crit"></i>Critical (16&ndash;25)</span>
-        </div>
-      </article>
-
-      <article class="card" aria-label="Risk Register">
-        <div class="card-header">
-          <div>
-            <h2>ISMS Risk Register</h2>
-            <p class="card-sub" id="riskFilterSubtitle">Showing all registered risks</p>
-          </div>
-          <span class="mono-tag" id="highRiskCountTag">0 High/Critical</span>
-        </div>
-
-        <form id="addRiskForm" class="risk-form no-print">
-          <div class="risk-form-grid">
-            <input id="riskTitleInput" type="text" placeholder="New risk title (e.g., Unencrypted S3 Backup)" required>
-            <select id="riskControlInput" aria-label="Related Annex A Control"></select>
-            <select id="riskLikelihoodInput" aria-label="Likelihood">
-              <option value="1">L1 Rare</option>
-              <option value="2">L2 Unlikely</option>
-              <option value="3" selected>L3 Possible</option>
-              <option value="4">L4 Likely</option>
-              <option value="5">L5 Almost Certain</option>
-            </select>
-            <select id="riskImpactInput" aria-label="Impact">
-              <option value="1">I1 Negligible</option>
-              <option value="2">I2 Minor</option>
-              <option value="3">I3 Moderate</option>
-              <option value="4" selected>I4 Major</option>
-              <option value="5">I5 Severe</option>
-            </select>
-          </div>
-          <div class="risk-form-actions">
-            <input id="riskMitigationInput" type="text" placeholder="Mitigation plan / compensating control..." required>
-            <button type="submit" class="btn btn-primary btn-sm">Add Risk</button>
-          </div>
-        </form>
-
-        <div class="risk-list" id="riskList"></div>
-      </article>
-    </section>
-
-    <!-- Annex A Controls Compliance Tracker -->
-    <section class="card" aria-label="Annex A Compliance Tracker">
-      <div class="tracker-toolbar">
-        <div>
-          <h2>Annex A Controls Compliance &amp; Evidence Tracker</h2>
-          <p class="card-sub" id="controlCountLabel">20 core ISO/IEC 27001:2022 controls</p>
-        </div>
-        <div class="filter-group no-print">
-          <input id="controlSearchInput" type="search" placeholder="Search control ID or title..." aria-label="Search controls">
-          <div class="theme-pills" role="group" aria-label="Filter by Annex A theme">
-            <button type="button" class="pill active" data-theme="All">All</button>
-            <button type="button" class="pill" data-theme="Organizational">Organizational</button>
-            <button type="button" class="pill" data-theme="People">People</button>
-            <button type="button" class="pill" data-theme="Physical">Physical</button>
-            <button type="button" class="pill" data-theme="Technological">Technological</button>
+          <div class="domain-discs no-print" role="group" aria-label="Filter by Annex A domain">
+            <button type="button" class="domain-disc is-active" data-theme="All" aria-pressed="true" aria-label="All Annex A domains" title="All Annex A domains">ALL</button>
+            <button type="button" class="domain-disc" data-theme="Organizational" aria-pressed="false" aria-label="A.5 Organizational controls" title="A.5 Organizational">A.5</button>
+            <button type="button" class="domain-disc" data-theme="People" aria-pressed="false" aria-label="A.6 People controls" title="A.6 People">A.6</button>
+            <button type="button" class="domain-disc" data-theme="Physical" aria-pressed="false" aria-label="A.7 Physical controls" title="A.7 Physical">A.7</button>
+            <button type="button" class="domain-disc" data-theme="Technological" aria-pressed="false" aria-label="A.8 Technological controls" title="A.8 Technological">A.8</button>
           </div>
         </div>
+
+        <div class="ledger-subbar no-print">
+          <div class="search-field">
+            <label for="controlSearchInput" class="field-micro-label">Search Controls</label>
+            <div class="search-input-wrap">
+              <svg class="hairline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="7"></circle>
+                <line x1="15.5" y1="15.5" x2="21" y2="21"></line>
+              </svg>
+              <input id="controlSearchInput" type="search" class="sn-underline-input" placeholder="ID, control objective, or auditor note...">
+            </div>
+          </div>
+
+          <div class="status-filter-tabs" role="group" aria-label="Filter by compliance status">
+            <button type="button" class="status-tab is-active" data-status="All" aria-pressed="true">All Status</button>
+            <button type="button" class="status-tab" data-status="Compliant" aria-pressed="false">Compliant</button>
+            <button type="button" class="status-tab" data-status="Partial" aria-pressed="false">Partial</button>
+            <button type="button" class="status-tab" data-status="Non-Compliant" aria-pressed="false">Non-Compliant</button>
+            <button type="button" class="status-tab" data-status="N/A" aria-pressed="false">N/A</button>
+          </div>
+        </div>
+
+        <div class="ledger-table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-index">No.</th>
+                <th scope="col" class="col-id">Control</th>
+                <th scope="col" class="col-objective">Objective &amp; Domain</th>
+                <th scope="col" class="col-status">Status</th>
+                <th scope="col" class="col-evidence">Audit Evidence &amp; Auditor Notes</th>
+              </tr>
+            </thead>
+            <tbody id="controlsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="ledgerEmptyState" class="empty-state" hidden>
+          <svg class="empty-ring-mark" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="15" stroke="#F8B828" stroke-width="7"></circle>
+          </svg>
+          <p class="empty-state-title">No Annex A controls match the active filter.</p>
+          <p class="empty-state-sub">Adjust the search query, Annex A domain disc, or status filter to inspect controls.</p>
+          <button id="clearControlFiltersBtn" type="button" class="btn-hairline">Reset Control Filters</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT 38.2%: NOIR RISK REGISTER & AUDIT EXPORT COLUMN (#0A0A0A) -->
+    <aside class="noir-col" data-surface="noir" aria-label="Risk Matrix, Risk Register, and Readiness Export">
+      <div class="noir-body">
+        <!-- 5x5 RISK HEATMAP -->
+        <section id="riskMatrixSection" class="noir-section" aria-labelledby="matrixHeading">
+          <div class="noir-section-head">
+            <h2 id="matrixHeading" class="noir-heading">5&times;5 Risk Matrix</h2>
+            <button id="clearRiskFilterBtn" type="button" class="btn-noir-hairline no-print">Show All Risks</button>
+          </div>
+          <p class="noir-sub">Select a coordinate cell to filter mapped ISMS threats by likelihood and business impact.</p>
+
+          <div class="matrix-svg-wrap">
+            <svg id="riskHeatmapSvg" viewBox="0 0 420 326" role="group" aria-label="Interactive 5 by 5 likelihood and impact risk matrix"></svg>
+          </div>
+
+          <div class="matrix-legend" aria-label="Risk severity levels">
+            <span><i class="m-swatch ms-low" aria-hidden="true"></i>Low 1-4</span>
+            <span><i class="m-swatch ms-mod" aria-hidden="true"></i>Mod 5-9</span>
+            <span><i class="m-swatch ms-high" aria-hidden="true"></i>High 10-15</span>
+            <span><i class="m-swatch ms-crit" aria-hidden="true"></i>Crit 16-25</span>
+          </div>
+
+          <details class="matrix-fallback no-print">
+            <summary>
+              <svg class="hairline-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Inspect coordinate table fallback</span>
+            </summary>
+            <div id="matrixTableFallback" class="fallback-table-wrap"></div>
+          </details>
+        </section>
+
+        <!-- ISMS RISK REGISTER -->
+        <section id="riskRegisterSection" class="noir-section" aria-labelledby="registerHeading">
+          <div class="noir-section-head">
+            <h2 id="registerHeading" class="noir-heading">ISMS Risk Register</h2>
+            <span class="noir-risk-tag sn-tabular" id="highRiskCountTag">0 High / Critical</span>
+          </div>
+          <p class="noir-sub sn-tabular" id="riskFilterSubtitle">Showing all registered ISMS risks</p>
+
+          <form id="addRiskForm" class="risk-form no-print" novalidate>
+            <div id="riskFormError" class="form-error" role="alert" tabindex="-1" hidden></div>
+
+            <div class="form-row">
+              <label for="riskTitleInput" class="noir-field-label">Risk Finding Title</label>
+              <input id="riskTitleInput" type="text" class="noir-underline-input" placeholder="e.g., Unencrypted S3 Snapshot Bucket" required>
+            </div>
+
+            <div class="form-row">
+              <label for="riskControlInput" class="noir-field-label">Linked Annex A Control</label>
+              <select id="riskControlInput" class="noir-select"></select>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="riskLikelihoodInput" class="noir-field-label">Likelihood (1-5)</label>
+                <select id="riskLikelihoodInput" class="noir-select">
+                  <option value="1">L1 Rare</option>
+                  <option value="2">L2 Unlikely</option>
+                  <option value="3" selected>L3 Possible</option>
+                  <option value="4">L4 Likely</option>
+                  <option value="5">L5 Almost Certain</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="riskImpactInput" class="noir-field-label">Impact (1-5)</label>
+                <select id="riskImpactInput" class="noir-select">
+                  <option value="1">I1 Negligible</option>
+                  <option value="2">I2 Minor</option>
+                  <option value="3">I3 Moderate</option>
+                  <option value="4" selected>I4 Major</option>
+                  <option value="5">I5 Severe</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="riskMitigationInput" class="noir-field-label">Mitigation / Compensating Control</label>
+              <input id="riskMitigationInput" type="text" class="noir-underline-input" placeholder="Enforce KMS encryption and weekly audit check" required>
+            </div>
+
+            <div class="form-submit-row">
+              <span id="draftScorePreview" class="draft-score sn-tabular">Score: 12 (High)</span>
+              <button type="submit" class="btn-noir-submit">
+                <svg class="hairline-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <line x1="12" y1="4" x2="12" y2="20"></line>
+                  <line x1="4" y1="12" x2="20" y2="12"></line>
+                </svg>
+                <span>Register Risk</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="riskList" class="risk-list" aria-live="polite"></div>
+        </section>
+
+        <!-- LIVE CONTROL REMEDIATION QUEUE (DERIVED FROM PARTIAL / NON-COMPLIANT CONTROLS) -->
+        <section id="remediationSection" class="noir-section" aria-labelledby="remediationHeading">
+          <div class="noir-section-head">
+            <h2 id="remediationHeading" class="noir-heading">Remediation Queue</h2>
+            <span class="noir-queue-count sn-tabular" id="remediationCountTag">0 Open Actions</span>
+          </div>
+          <p class="noir-sub">Non-compliant and partial Annex A controls prioritized for closure ahead of certification review.</p>
+          <div id="remediationList" class="remediation-list" aria-live="polite"></div>
+        </section>
       </div>
 
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Control ID</th>
-              <th>Theme</th>
-              <th>Control Objective</th>
-              <th>Status</th>
-              <th>Audit Evidence &amp; Auditor Notes</th>
-            </tr>
-          </thead>
-          <tbody id="controlsTableBody"></tbody>
-        </table>
+      <!-- TRI-BAND ANCHOR: [24,24,0,0] #141414 READINESS SLAB + #F8D028 PRIMARY CTA -->
+      <div class="triband-dock">
+        <section class="triband-slab" aria-labelledby="tribandHeading">
+          <div class="triband-slab-head">
+            <h2 id="tribandHeading" class="triband-label">SoA Readiness Breakdown</h2>
+            <span id="tribandRiskCount" class="triband-micro sn-tabular">6 Registered Risks</span>
+          </div>
+
+          <div id="tribandBreakdownRows" class="triband-rows"></div>
+
+          <div class="triband-total-row">
+            <div>
+              <span class="triband-total-label">Overall SoA Readiness</span>
+              <span id="tribandComplianceNote" class="triband-total-sub sn-tabular">0 / 20 compliant</span>
+            </div>
+            <strong id="tribandReadinessPct" class="triband-total-value sn-tabular">0%</strong>
+          </div>
+
+          <div class="triband-secondary-actions no-print">
+            <button id="tribandJsonBtn" type="button" class="btn-noir-hairline">Export JSON</button>
+            <button id="tribandPrintBtn" type="button" class="btn-noir-hairline">Print Executive Summary</button>
+          </div>
+        </section>
+
+        <button id="exportCsvBtn" type="button" class="triband-cta no-print">
+          <span>Export Audit CSV</span>
+          <svg class="hairline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <line x1="6" y1="18" x2="18" y2="6"></line>
+            <polyline points="8 6 18 6 18 16"></polyline>
+          </svg>
+        </button>
       </div>
-    </section>
+    </aside>
   </main>
 
-  <footer class="footer container">
-    <span>ISO/IEC 27001:2022 Annex A Audit &amp; Risk Register Hub &middot; Built by Muhammad Sultan Hafidz Herawan (E6nola)</span>
+  <footer class="site-footer" data-surface="light">
+    <div class="site-footer-inner">
+      <span>ISO/IEC 27001:2022 Annex A Audit &amp; Risk Register Hub</span>
+      <span>Muhammad Sultan Hafidz Herawan &middot; S1 Sistem Informasi &middot; Fakultas Teknologi Cerdas (FTC) &middot; UDINUS</span>
+    </div>
   </footer>
+
+  <div id="liveAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <script src="app.js"></script>
 </body>
