@@ -17,11 +17,11 @@ The demo covers a sample of 20 controls. Its readiness score only describes that
 
 ## Key Features
 
-- **Annex A Compliance Tracker**: Tracks 20 core controls across all four 2022 Annex A themes (`Organizational`, `People`, `Physical`, `Technological`) with live status toggles (`Compliant`, `Partial`, `Non-Compliant`, `N/A`) and inline auditor evidence notes.
-- **Control Readiness Bars**: Real-time readiness scoring per Annex A theme plus an overall Statement of Applicability readiness percentage.
-- **Interactive 5x5 Risk Heatmap SVG**: Visualizes registered ISMS threats by Likelihood (1-5) and Business Impact (1-5); click any matrix coordinate to filter risks or register new findings with mitigating controls.
-- **Printable Audit Executive Summary & CSV Export**: Dedicated `@media print` layout triggered by **Print Executive Summary** plus one-click CSV export of the compliance register.
-- **Local Persistence**: Audit statuses, evidence notes, and risk additions persist in `localStorage` with a **Reset Demo** control.
+- **Annex A Compliance Tracker**: Tracks 20 core controls across all four 2022 Annex A themes (`A.5 Organizational`, `A.6 People`, `A.7 Physical`, `A.8 Technological`) with circular domain selectors, status filtering (`Compliant`, `Partial`, `Non-Compliant`, `N/A`), and inline auditor evidence notes.
+- **Proportional Coverage & Remediation Queue**: Live readiness scoring across the overall Statement of Applicability, proportional composition tape, domain strips, and an automatic remediation queue for open gaps.
+- **Interactive 5x5 Risk Matrix & Register**: Keyboard- and click-accessible 5x5 Likelihood x Impact matrix with coordinate filtering, accessible table fallback, and full Risk Register CRUD.
+- **Printable Executive Summary, CSV & JSON Export**: Dedicated `@media print` layout plus one-click CSV and JSON audit exports.
+- **Local Persistence**: Audit statuses, evidence notes, filters, and risk entries persist in `localStorage` with a **Reset Demo** action.
 
 ## Information Systems Context
 
@@ -29,4 +29,5 @@ ISO/IEC 27001:2022 reorganized 93 controls into four streamlined themes (`Organi
 
 ## Author
 
-**Muhammad Sultan Hafidz Herawan (E6nola)**
+**Muhammad Sultan Hafidz Herawan**  
+S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · Universitas Dian Nuswantoro (UDINUS)
