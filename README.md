@@ -1,5 +1,8 @@
 # ISO/IEC 27001:2022 Annex A Audit & Risk Register Hub
 
+![iso27001-audit-checklist-hub preview](assets/preview.png)
+
+
 Live Demo: https://e6nola.github.io/iso27001-audit-checklist-hub/
 
 ## Overview
